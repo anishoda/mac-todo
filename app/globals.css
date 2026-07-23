@@ -1,12 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-gradient-start: #dfe4ea;
+  --bg-gradient-end: #b8c2cc;
+  --window-bg: rgba(255, 255, 255, 0.72);
+  --window-border: rgba(255, 255, 255, 0.6);
+  --titlebar-bg: rgba(246, 246, 246, 0.85);
+  --foreground: #1d1d1f;
+  --muted: #6e6e73;
+  --divider: rgba(0, 0, 0, 0.08);
+  --accent: #0a84ff;
+  --row-hover: rgba(0, 0, 0, 0.035);
+  --shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(0, 0, 0, 0.04);
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-background: var(--window-bg);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -14,13 +23,31 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --bg-gradient-start: #2b2b31;
+    --bg-gradient-end: #131316;
+    --window-bg: rgba(40, 40, 44, 0.72);
+    --window-border: rgba(255, 255, 255, 0.08);
+    --titlebar-bg: rgba(30, 30, 33, 0.85);
+    --foreground: #f5f5f7;
+    --muted: #98989d;
+    --divider: rgba(255, 255, 255, 0.08);
+    --row-hover: rgba(255, 255, 255, 0.05);
+    --shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.04);
   }
 }
 
+* {
+  -webkit-font-smoothing: antialiased;
+}
+
+html, body {
+  height: 100%;
+}
+
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background: radial-gradient(circle at 30% 20%, var(--bg-gradient-start), var(--bg-gradient-end));
+  min-height: 100vh;
 }
